@@ -311,7 +311,7 @@ class BdfFont:
 
     @staticmethod
     def load(file_path: str | PathLike[str]) -> BdfFont:
-        with open(file_path, 'r', encoding='utf-8') as file:
+        with open(file_path, encoding='utf-8') as file:
             return BdfFont.parse(file)
 
     name: str

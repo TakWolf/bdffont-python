@@ -174,7 +174,7 @@ class BdfProperties(UserDict[str, str | int]):
 
     @property
     def foundry(self) -> str | None:
-        return self.get(_KEY_FOUNDRY, None)
+        return self.get(_KEY_FOUNDRY)
 
     @foundry.setter
     def foundry(self, value: str | None) -> None:
@@ -182,7 +182,7 @@ class BdfProperties(UserDict[str, str | int]):
 
     @property
     def family_name(self) -> str | None:
-        return self.get(_KEY_FAMILY_NAME, None)
+        return self.get(_KEY_FAMILY_NAME)
 
     @family_name.setter
     def family_name(self, value: str | None) -> None:
@@ -190,7 +190,7 @@ class BdfProperties(UserDict[str, str | int]):
 
     @property
     def weight_name(self) -> str | None:
-        return self.get(_KEY_WEIGHT_NAME, None)
+        return self.get(_KEY_WEIGHT_NAME)
 
     @weight_name.setter
     def weight_name(self, value: str | None) -> None:
@@ -198,7 +198,7 @@ class BdfProperties(UserDict[str, str | int]):
 
     @property
     def slant(self) -> str | None:
-        return self.get(_KEY_SLANT, None)
+        return self.get(_KEY_SLANT)
 
     @slant.setter
     def slant(self, value: str | None) -> None:
@@ -206,7 +206,7 @@ class BdfProperties(UserDict[str, str | int]):
 
     @property
     def setwidth_name(self) -> str | None:
-        return self.get(_KEY_SETWIDTH_NAME, None)
+        return self.get(_KEY_SETWIDTH_NAME)
 
     @setwidth_name.setter
     def setwidth_name(self, value: str | None) -> None:
@@ -214,7 +214,7 @@ class BdfProperties(UserDict[str, str | int]):
 
     @property
     def add_style_name(self) -> str | None:
-        return self.get(_KEY_ADD_STYLE_NAME, None)
+        return self.get(_KEY_ADD_STYLE_NAME)
 
     @add_style_name.setter
     def add_style_name(self, value: str | None) -> None:
@@ -222,7 +222,7 @@ class BdfProperties(UserDict[str, str | int]):
 
     @property
     def pixel_size(self) -> int | None:
-        return self.get(_KEY_PIXEL_SIZE, None)
+        return self.get(_KEY_PIXEL_SIZE)
 
     @pixel_size.setter
     def pixel_size(self, value: int | None) -> None:
@@ -230,7 +230,7 @@ class BdfProperties(UserDict[str, str | int]):
 
     @property
     def point_size(self) -> int | None:
-        return self.get(_KEY_POINT_SIZE, None)
+        return self.get(_KEY_POINT_SIZE)
 
     @point_size.setter
     def point_size(self, value: int | None) -> None:
@@ -238,7 +238,7 @@ class BdfProperties(UserDict[str, str | int]):
 
     @property
     def resolution_x(self) -> int | None:
-        return self.get(_KEY_RESOLUTION_X, None)
+        return self.get(_KEY_RESOLUTION_X)
 
     @resolution_x.setter
     def resolution_x(self, value: int | None) -> None:
@@ -246,7 +246,7 @@ class BdfProperties(UserDict[str, str | int]):
 
     @property
     def resolution_y(self) -> int | None:
-        return self.get(_KEY_RESOLUTION_Y, None)
+        return self.get(_KEY_RESOLUTION_Y)
 
     @resolution_y.setter
     def resolution_y(self, value: int | None) -> None:
@@ -254,7 +254,7 @@ class BdfProperties(UserDict[str, str | int]):
 
     @property
     def spacing(self) -> str | None:
-        return self.get(_KEY_SPACING, None)
+        return self.get(_KEY_SPACING)
 
     @spacing.setter
     def spacing(self, value: str | None) -> None:
@@ -262,7 +262,7 @@ class BdfProperties(UserDict[str, str | int]):
 
     @property
     def average_width(self) -> int | None:
-        return self.get(_KEY_AVERAGE_WIDTH, None)
+        return self.get(_KEY_AVERAGE_WIDTH)
 
     @average_width.setter
     def average_width(self, value: int | None) -> None:
@@ -270,7 +270,7 @@ class BdfProperties(UserDict[str, str | int]):
 
     @property
     def charset_registry(self) -> str | None:
-        return self.get(_KEY_CHARSET_REGISTRY, None)
+        return self.get(_KEY_CHARSET_REGISTRY)
 
     @charset_registry.setter
     def charset_registry(self, value: str | None) -> None:
@@ -278,7 +278,7 @@ class BdfProperties(UserDict[str, str | int]):
 
     @property
     def charset_encoding(self) -> str | None:
-        return self.get(_KEY_CHARSET_ENCODING, None)
+        return self.get(_KEY_CHARSET_ENCODING)
 
     @charset_encoding.setter
     def charset_encoding(self, value: str | None) -> None:
@@ -286,7 +286,7 @@ class BdfProperties(UserDict[str, str | int]):
 
     @property
     def default_char(self) -> int | None:
-        return self.get(_KEY_DEFAULT_CHAR, None)
+        return self.get(_KEY_DEFAULT_CHAR)
 
     @default_char.setter
     def default_char(self, value: int | None) -> None:
@@ -294,7 +294,7 @@ class BdfProperties(UserDict[str, str | int]):
 
     @property
     def font_ascent(self) -> int | None:
-        return self.get(_KEY_FONT_ASCENT, None)
+        return self.get(_KEY_FONT_ASCENT)
 
     @font_ascent.setter
     def font_ascent(self, value: int | None) -> None:
@@ -302,7 +302,7 @@ class BdfProperties(UserDict[str, str | int]):
 
     @property
     def font_descent(self) -> int | None:
-        return self.get(_KEY_FONT_DESCENT, None)
+        return self.get(_KEY_FONT_DESCENT)
 
     @font_descent.setter
     def font_descent(self, value: int | None) -> None:
@@ -310,7 +310,7 @@ class BdfProperties(UserDict[str, str | int]):
 
     @property
     def x_height(self) -> int | None:
-        return self.get(_KEY_X_HEIGHT, None)
+        return self.get(_KEY_X_HEIGHT)
 
     @x_height.setter
     def x_height(self, value: int | None) -> None:
@@ -318,7 +318,7 @@ class BdfProperties(UserDict[str, str | int]):
 
     @property
     def cap_height(self) -> int | None:
-        return self.get(_KEY_CAP_HEIGHT, None)
+        return self.get(_KEY_CAP_HEIGHT)
 
     @cap_height.setter
     def cap_height(self, value: int | None) -> None:
@@ -326,7 +326,7 @@ class BdfProperties(UserDict[str, str | int]):
 
     @property
     def underline_position(self) -> int | None:
-        return self.get(_KEY_UNDERLINE_POSITION, None)
+        return self.get(_KEY_UNDERLINE_POSITION)
 
     @underline_position.setter
     def underline_position(self, value: int | None) -> None:
@@ -334,7 +334,7 @@ class BdfProperties(UserDict[str, str | int]):
 
     @property
     def underline_thickness(self) -> int | None:
-        return self.get(_KEY_UNDERLINE_THICKNESS, None)
+        return self.get(_KEY_UNDERLINE_THICKNESS)
 
     @underline_thickness.setter
     def underline_thickness(self, value: int | None) -> None:
@@ -342,7 +342,7 @@ class BdfProperties(UserDict[str, str | int]):
 
     @property
     def font_version(self) -> str | None:
-        return self.get(_KEY_FONT_VERSION, None)
+        return self.get(_KEY_FONT_VERSION)
 
     @font_version.setter
     def font_version(self, value: str | None) -> None:
@@ -350,7 +350,7 @@ class BdfProperties(UserDict[str, str | int]):
 
     @property
     def copyright(self) -> str | None:
-        return self.get(_KEY_COPYRIGHT, None)
+        return self.get(_KEY_COPYRIGHT)
 
     @copyright.setter
     def copyright(self, value: str | None) -> None:
@@ -358,7 +358,7 @@ class BdfProperties(UserDict[str, str | int]):
 
     @property
     def notice(self) -> str | None:
-        return self.get(_KEY_NOTICE, None)
+        return self.get(_KEY_NOTICE)
 
     @notice.setter
     def notice(self, value: str | None) -> None:

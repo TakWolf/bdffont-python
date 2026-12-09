@@ -381,7 +381,7 @@ class BdfProperties(UserDict[str, str | int]):
             raise BdfXlfdError(f'must contain {len(_XLFD_KEY_ORDER)} XLFD fields')
 
         parts = font_name.removeprefix('-').split('-')
-        for key, part in zip(_XLFD_KEY_ORDER, parts):
+        for key, part in zip(_XLFD_KEY_ORDER, parts, strict=True):
             if not part:
                 value = None
             else:

@@ -322,7 +322,7 @@ def test_deepcopy(assets_dir: Path) -> None:
     assert font_1.glyphs is not font_2.glyphs
     assert font_1.comments is not font_2.comments
 
-    for glyph_1, glyph_2 in zip(font_1.glyphs, font_2.glyphs):
+    for glyph_1, glyph_2 in zip(font_1.glyphs, font_2.glyphs, strict=True):
         assert glyph_1 is not glyph_2
 
 

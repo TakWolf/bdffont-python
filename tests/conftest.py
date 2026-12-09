@@ -20,7 +20,7 @@ def assets_dir(project_root_dir: Path) -> Path:
         ('misaki', 'misaki_gothic.bdf'),
         ('misaki', 'misaki_gothic_2nd.bdf'),
         ('misaki', 'misaki_mincho.bdf'),
-        ('unifont', 'unifont-18.0.01.bdf'),
+        ('unifont', 'unifont-18.0.02.bdf'),
     ],
     ids=repr,
 )

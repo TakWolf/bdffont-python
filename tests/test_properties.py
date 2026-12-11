@@ -7,7 +7,7 @@ from bdffont import BdfProperties
 from bdffont.error import BdfXlfdError
 
 
-def test_properties_1() -> None:
+def test_initialize_properties() -> None:
     properties = BdfProperties({
         'PARAM_1': 1,
         'param_2': '2',
@@ -25,7 +25,7 @@ def test_properties_1() -> None:
     assert properties.comments[1] == 'This is a comment, too.'
 
 
-def test_properties_2() -> None:
+def test_xlfd_properties() -> None:
     properties = BdfProperties()
 
     properties.foundry = 'TakWolf Studio'
@@ -88,7 +88,7 @@ def test_properties_2() -> None:
     assert properties.to_xlfd() == '-TakWolf Studio-Demo Pixel-Medium-R-Normal-Sans Serif-16-160-75-240-M-85-ISO8859-1'
 
 
-def test_properties_3() -> None:
+def test_update_by_xlfd_with_negative_average_width() -> None:
     properties = BdfProperties()
 
     font_name = '-Bitstream-Charter-Medium-R-Normal--12-120-75-75-P-~68-ISO8859-1'
@@ -110,7 +110,7 @@ def test_properties_3() -> None:
     assert properties.to_xlfd() == font_name
 
 
-def test_properties_4() -> None:
+def test_update_by_xlfd_with_empty_fields() -> None:
     properties = BdfProperties()
 
     font_name = '--------------'
@@ -132,21 +132,21 @@ def test_properties_4() -> None:
     assert properties.to_xlfd() == font_name
 
 
-def test_properties_5() -> None:
+def test_update_by_xlfd_rejects_missing_leading_hyphen() -> None:
     properties = BdfProperties()
 
     with pytest.raises(BdfXlfdError, match=re.escape("must start with '-'")):
         properties.update_by_xlfd('Bitstream-Charter-Medium-R-Normal--12-120-75-75-P-68-ISO8859-1')
 
 
-def test_properties_6() -> None:
+def test_update_by_xlfd_rejects_invalid_field_count() -> None:
     properties = BdfProperties()
 
     with pytest.raises(BdfXlfdError, match=re.escape('must contain 14 XLFD fields')):
         properties.update_by_xlfd('-Bitstream-Charter-Medium-R-Normal--12-120-75-75-P-68-ISO8859-1-')
 
 
-def test_properties_7() -> None:
+def test_metric_properties() -> None:
     properties = BdfProperties()
 
     properties.default_char = -1
@@ -180,7 +180,7 @@ def test_properties_7() -> None:
     assert len(properties) == 7
 
 
-def test_properties_8() -> None:
+def test_metadata_properties() -> None:
     properties = BdfProperties()
 
     properties.font_version = '1.0.0'
@@ -198,7 +198,7 @@ def test_properties_8() -> None:
     assert len(properties) == 3
 
 
-def test_properties_9() -> None:
+def test_case_insensitive_keys() -> None:
     properties = BdfProperties()
 
     properties['abc'] = 'abc'
@@ -206,21 +206,21 @@ def test_properties_9() -> None:
     assert properties['abc'] == 'abc'
 
 
-def test_properties_10() -> None:
+def test_reject_invalid_key() -> None:
     properties = BdfProperties()
 
     with pytest.raises(ValueError, match=re.escape('key contain illegal characters')):
         properties['abc-def'] = 'abcdef'
 
 
-def test_properties_11() -> None:
+def test_set_none_value() -> None:
     properties = BdfProperties()
 
     properties['NONE_PARAM'] = None
     assert 'NONE_PARAM' not in properties
 
 
-def test_properties_12() -> None:
+def test_reject_invalid_value_types() -> None:
     properties = BdfProperties()
 
     with pytest.raises(TypeError, match=re.escape("value of 'FOUNDRY' must be 'str'")):

@@ -370,6 +370,8 @@ class BdfProperties(UserDict[str, str | int]):
             value = str(self.get(key, ''))
             if key in _XLFD_STR_VALUE_KEYS:
                 _check_xlfd_str_value(key, value)
+            else:
+                value = value.replace('-', '~')
             parts.append('-')
             parts.append(value)
         return ''.join(parts)
@@ -389,7 +391,7 @@ class BdfProperties(UserDict[str, str | int]):
                     _check_xlfd_str_value(key, part)
                     value = part
                 else:
-                    value = int(part)
+                    value = int(part.replace('~', '-'))
             self[key] = value
 
     def copy(self) -> BdfProperties:

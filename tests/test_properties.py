@@ -91,7 +91,7 @@ def test_properties_2() -> None:
 def test_properties_3() -> None:
     properties = BdfProperties()
 
-    font_name = '-Bitstream-Charter-Medium-R-Normal--12-120-75-75-P-68-ISO8859-1'
+    font_name = '-Bitstream-Charter-Medium-R-Normal--12-120-75-75-P-~68-ISO8859-1'
     properties.update_by_xlfd(font_name)
     assert properties.foundry == 'Bitstream'
     assert properties.family_name == 'Charter'
@@ -104,7 +104,7 @@ def test_properties_3() -> None:
     assert properties.resolution_x == 75
     assert properties.resolution_y == 75
     assert properties.spacing == 'P'
-    assert properties.average_width == 68
+    assert properties.average_width == -68
     assert properties.charset_registry == 'ISO8859'
     assert properties.charset_encoding == '1'
     assert properties.to_xlfd() == font_name

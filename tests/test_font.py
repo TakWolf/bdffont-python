@@ -9,7 +9,7 @@ from bdffont import BdfFont, BdfGlyph
 from bdffont.error import BdfXlfdError, BdfDumpError
 
 
-def test_font_1() -> None:
+def test_font_geometry_properties() -> None:
     font = BdfFont()
 
     font.resolution = 1, 2
@@ -36,7 +36,7 @@ def test_font_1() -> None:
     assert font.offset_y == 10
 
 
-def test_font_2() -> None:
+def test_generate_name_as_xlfd() -> None:
     font = BdfFont()
 
     font.point_size = 16
@@ -61,7 +61,7 @@ def test_font_2() -> None:
     assert font.name == '-TakWolf Studio-Demo Pixel-Medium-R-Normal-Sans Serif-16-160-75-75-P-80-ISO10646-1'
 
 
-def test_font_3() -> None:
+def test_update_by_name_as_xlfd() -> None:
     font = BdfFont()
 
     with pytest.raises(BdfXlfdError, match=re.escape("must start with '-'")):
@@ -161,28 +161,28 @@ def test_demo(assets_dir: Path) -> None:
     assert glyph.comments == ['This is a comment in char.']
 
 
-def test_multi_line_1() -> None:
+def test_dump_rejects_multiline_font_comments() -> None:
     font = BdfFont()
     font.comments.append('Hello\nWorld')
     with pytest.raises(BdfDumpError, match=re.escape('tail cannot be multi-line string')):
         font.dump_to_string()
 
 
-def test_multi_line_2() -> None:
+def test_dump_rejects_multiline_property_values() -> None:
     font = BdfFont()
     font.properties['ABC'] = 'Hello\nWorld'
     with pytest.raises(BdfDumpError, match=re.escape('property value cannot be multi-line string')):
         font.dump_to_string()
 
 
-def test_multi_line_3() -> None:
+def test_dump_rejects_multiline_property_comments() -> None:
     font = BdfFont()
     font.properties.comments.append('Hello\nWorld')
     with pytest.raises(BdfDumpError, match=re.escape('tail cannot be multi-line string')):
         font.dump_to_string()
 
 
-def test_multi_line_4() -> None:
+def test_dump_rejects_multiline_glyph_comments() -> None:
     font = BdfFont()
     font.glyphs.append(BdfGlyph(
         name='A',
@@ -193,7 +193,7 @@ def test_multi_line_4() -> None:
         font.dump_to_string()
 
 
-def test_parse_bitmap_1() -> None:
+def test_parse_bitmap_pads_short_rows() -> None:
     font = BdfFont.parse(textwrap.dedent('''\
         STARTFONT 2.1
         FONT
@@ -217,7 +217,7 @@ def test_parse_bitmap_1() -> None:
     ]
 
 
-def test_parse_bitmap_2() -> None:
+def test_parse_bitmap_truncates_rows_to_glyph_width() -> None:
     font = BdfFont.parse(textwrap.dedent('''\
         STARTFONT 2.1
         FONT
@@ -241,7 +241,7 @@ def test_parse_bitmap_2() -> None:
     ]
 
 
-def test_dump_bitmap_1() -> None:
+def test_dump_bitmap_pads_short_rows_and_normalizes_nonzero_pixels() -> None:
     font = BdfFont()
     font.glyphs.append(BdfGlyph(
         name='_',
@@ -271,7 +271,7 @@ def test_dump_bitmap_1() -> None:
     ''')
 
 
-def test_dump_bitmap_2() -> None:
+def test_dump_bitmap_truncates_rows_to_glyph_width() -> None:
     font = BdfFont()
     font.glyphs.append(BdfGlyph(
         name='_',

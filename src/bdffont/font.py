@@ -57,16 +57,6 @@ def _convert_tail_to_ints(tail: str) -> list[int]:
     return values
 
 
-def _convert_tail_to_property_value(tail: str) -> str | int:
-    if tail.startswith('"') and tail.endswith('"'):
-        return tail[1:-1].replace('""', '"')
-
-    try:
-        return int(tail)
-    except ValueError:
-        return tail
-
-
 def _parse_properties_segment(lines: Iterator[tuple[str, str]], count: int) -> BdfProperties:
     properties = BdfProperties()
 
@@ -78,11 +68,13 @@ def _parse_properties_segment(lines: Iterator[tuple[str, str]], count: int) -> B
         elif word == _WORD_COMMENT:
             properties.comments.append(tail)
         else:
-            value = _convert_tail_to_property_value(tail)
-            try:
-                properties[word] = value
-            except ValueError:
-                properties[word] = str(value)
+            if tail.startswith('"') and tail.endswith('"'):
+                properties[word] = tail[1:-1].replace('""', '"')
+            else:
+                try:
+                    properties[word] = int(tail)
+                except (ValueError, TypeError):
+                    properties[word] = tail
     raise BdfMissingWordError(_WORD_ENDPROPERTIES)
 
 
